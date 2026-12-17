@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InterConnect - You Are Not Alone</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#b9a6e8;--purple-d:#7c5cc4;--purple-l:#f1ecfb;--teal:#5cc4bd;--teal-d:#2a9d96;--teal-l:#e3f6f4;--peach:#ffc8a8;--peach-l:#fff1e8;--text:#3b3550;--soft:#6e6884;--shadow:0 8px 24px rgba(124,92,196,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito',sans-serif;color:var(--text);background:#fff;line-height:1.7}
+h1,h2,h3,h4,.btn,nav a{font-family:'Poppins',sans-serif}
+section{padding:80px 20px}
+.wrap{max-width:1100px;margin:auto}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);text-align:center;margin-bottom:10px;color:var(--purple-d)}
+.sub{text-align:center;color:var(--soft);max-width:620px;margin:0 auto 40px}
+.btn{display:inline-block;border:none;cursor:pointer;padding:13px 28px;border-radius:50px;font-size:.95rem;font-weight:600;text-decoration:none;transition:.25s;box-shadow:var(--shadow)}
+.btn:hover{transform:translateY(-3px)}
+.btn-p{background:linear-gradient(135deg,var(--purple-d),var(--purple));color:#fff}
+.btn-t{background:var(--teal);color:#fff}
+.btn-o{background:#fff;color:var(--purple-d);border:2px solid var(--purple)}
+.btn-s{padding:9px 20px;font-size:.85rem}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border-radius:24px;padding:28px;box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-5px)}
+/* NAV */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 14px rgba(124,92,196,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:12px 20px}
+.logo{font-family:'Poppins';font-weight:700;font-size:1.4rem;color:var(--purple-d);text-decoration:none}
+.logo span{color:var(--teal-d)}
+nav ul{display:flex;gap:18px;list-style:none;align-items:center}
+nav a{text-decoration:none;color:var(--text);font-size:.88rem;font-weight:500}
+nav a:hover{color:var(--purple-d)}
+.burger{display:none;background:none;border:none;font-size:1.8rem;cursor:pointer;color:var(--purple-d)}
+@media(max-width:900px){.burger{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px;box-shadow:var(--shadow)}nav ul.open{display:flex}}
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--purple-l),var(--teal-l) 60%,var(--peach-l));text-align:center;padding:70px 20px 40px}
+.hero h1{font-size:clamp(2rem,6vw,3.6rem);color:var(--purple-d);line-height:1.2}
+.hero h1 small{display:block;color:var(--teal-d);font-size:.6em}
+.hero p{max-width:620px;margin:18px auto 28px;font-size:1.15rem;color:var(--soft)}
+.hero .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero svg{max-width:560px;width:100%;margin-top:36px}
+/* ABOUT */
+.about{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center}
+.about p{margin-bottom:14px}
+.flag{width:150px;height:150px;border-radius:50%;background:#ffd800;display:flex;align-items:center;justify-content:center;margin:auto;box-shadow:var(--shadow)}
+.flag div{width:90px;height:90px;border-radius:50%;border:14px solid #7a00ac}
+/* MISSION */
+.mission{background:var(--purple-l)}
+.mission .card{text-align:center}
+.icon{font-size:2.4rem;width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+/* STORIES */
+.story .av{width:80px;height:80px;border-radius:50%;margin-bottom:12px}
+.story q{display:block;font-style:italic;margin-bottom:12px;color:var(--text)}
+.story b{font-family:'Poppins';color:var(--purple-d)}
+.story small{display:block;color:var(--soft)}
+/* RESOURCES */
+.res{background:var(--teal-l)}
+.res .card p{margin:8px 0 16px;color:var(--soft);font-size:.95rem}
+/* EVENTS */
+.ev{display:flex;gap:18px;align-items:flex-start}
+.date{background:var(--peach);border-radius:18px;padding:10px 16px;text-align:center;font-family:'Poppins';font-weight:600;color:#7a4a2a;min-width:72px}
+.date span{display:block;font-size:1.6rem;line-height:1.1}
+.ev p{font-size:.92rem;color:var(--soft);margin:4px 0 12px}
+/* FAQ */
+.faq{background:var(--peach-l)}
+.faq-i{background:#fff;border-radius:20px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;max-width:760px;margin-left:auto;margin-right:auto}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 22px;font:600 1rem 'Poppins';color:var(--text);cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.faq-q::after{content:'+';color:var(--purple-d);font-size:1.4rem}
+.faq-i.open .faq-q::after{content:'–'}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s;padding:0 22px}
+.faq-i.open .faq-a{max-height:300px;padding-bottom:18px}
+/* INVOLVED */
+.inv{display:grid;gap:30px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+form label{display:block;font-weight:700;margin:12px 0 4px;font-size:.9rem}
+input,select,textarea{width:100%;padding:12px 16px;border:2px solid #e6dff5;border-radius:16px;font:inherit;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--purple)}
+.msg{margin-top:12px;font-weight:700;color:var(--teal-d)}
+.err{color:#c0392b}
+/* FOOTER */
+footer{background:#3b3550;color:#e8e3f3;padding:50px 20px 30px;text-align:center}
+footer a{color:var(--peach);text-decoration:none;margin:0 8px}
+.safe{background:rgba(255,255,255,.1);display:inline-block;padding:10px 22px;border-radius:50px;margin:16px 0}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(59,53,80,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.show{display:flex}
+.mbox{background:#fff;border-radius:28px;padding:32px;max-width:480px;width:100%;max-height:90vh;overflow:auto;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mbox h3{color:var(--purple-d);margin-bottom:10px}
+.mbox ul{margin:10px 0 16px 20px}
+.x{position:absolute;top:14px;right:18px;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--soft)}
+.sw{text-align:center;margin-top:14px;font-size:.9rem}
+.sw a{color:var(--purple-d);font-weight:700;cursor:pointer}
+/* FLOAT */
+.float{position:fixed;right:18px;bottom:18px;z-index:90;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border:none;padding:14px 24px;border-radius:50px;font:600 .95rem 'Poppins';cursor:pointer;box-shadow:0 8px 24px rgba(42,157,150,.45);animation:pulse 2.5s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--purple-d);color:#fff;padding:12px 24px;border-radius:50px;z-index:200;display:none;box-shadow:var(--shadow);font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<div class="nav">
+  <a href="#home" class="logo">Inter<span>Connect</span></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav><ul id="menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li id="authArea"><button class="btn btn-o btn-s" onclick="openModal('loginModal')">Log In</button> <button class="btn btn-p btn-s" onclick="openModal('signupModal')">Sign Up</button></li>
+  </ul></nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <h1>InterConnect <small>You Are Not Alone</small></h1>
+    <p>A community of strength, hope, and belonging for intersex people, families, and allies.</p>
+    <div class="btns">
+      <button class="btn btn-p" onclick="openModal('signupModal')">Join Our Community</button>
+      <a class="btn btn-o" href="#about">Learn About Intersex</a>
+    </div>
+    <p style="font-weight:700;color:var(--purple-d);font-size:1rem;margin-top:24px">You are seen, heard, and embraced. 💜</p>
+    <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" aria-label="Diverse people holding hands">
+      <ellipse cx="280" cy="205" rx="250" ry="10" fill="#b9a6e8" opacity=".25"/>
+      <!-- arms linking -->
+      <g stroke-width="9" stroke-linecap="round" fill="none">
+        <path d="M95 125 Q137 150 180 125" stroke="#f1c9a5"/>
+        <path d="M180 125 Q230 150 280 125" stroke="#8d5a3b"/>
+        <path d="M280 125 Q330 150 380 125" stroke="#ffdcc2"/>
+        <path d="M380 125 Q422 150 465 125" stroke="#c68a5e"/>
+      </g>
+      <!-- person 1 -->
+      <circle cx="95" cy="70" r="28" fill="#f1c9a5"/><path d="M67 62 Q95 25 123 62 Q95 45 67 62Z" fill="#5b3a29"/>
+      <rect x="62" y="102" width="66" height="90" rx="30" fill="#b9a6e8"/>
+      <!-- person 2 -->
+      <circle cx="180" cy="62" r="28" fill="#8d5a3b"/><path d="M152 58 Q180 20 208 58 Q180 40 152 58Z" fill="#2b1b12"/>
+      <rect x="147" y="94" width="66" height="98" rx="30" fill="#5cc4bd"/>
+      <!-- person 3 -->
+      <circle cx="280" cy="55" r="30" fill="#ffdcc2"/><path d="M250 52 Q280 8 310 52 Q280 32 250 52Z" fill="#e8a64d"/>
+      <rect x="246" y="88" width="68" height="104" rx="32" fill="#ffc8a8"/>
+      <!-- person 4 -->
+      <circle cx="380" cy="62" r="28" fill="#c68a5e"/><path d="M352 60 Q380 18 408 60 Q380 42 352 60Z" fill="#3b2a20"/>
+      <rect x="347" y="94" width="66" height="98" rx="30" fill="#7c5cc4"/>
+      <!-- person 5 -->
+      <circle cx="465" cy="70" r="28" fill="#f1c9a5"/><path d="M437 66 Q465 28 493 66 Q465 50 437 66Z" fill="#9b3d3d"/>
+      <rect x="432" y="102" width="66" height="90" rx="30" fill="#2a9d96"/>
+      <!-- hearts -->
+      <text x="270" y="30" font-size="28" fill="#ffc8a8">♥</text>
+      <text x="150" y="30" font-size="18" fill="#b9a6e8">♥</text>
+      <text x="400" y="30" font-size="18" fill="#5cc4bd">♥</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <h2>What is Intersex?</h2>
+    <p class="sub">A simple, respectful introduction.</p>
+    <div class="about">
+      <div class="flag" aria-label="Intersex flag colors"><div></div></div>
+      <div>
+        <p><b>Intersex is a natural variation of human biology.</b> Intersex people are born with body traits (such as chromosomes, hormones, or reproductive anatomy) that don't fit typical ideas of "male" or "female."</p>
+        <p>Being intersex is <b>not an illness, not a mistake, and not something to be ashamed of.</b> Intersex people are in every country, culture, and family. Some people know from birth, others learn later in life.</p>
+        <p>Intersex is about body traits. It's different from gender identity and sexual orientation. Intersex people can be any gender and love anyone.</p>
+        <p>At InterConnect, every body and every story is welcome. 💜</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="wrap">
+    <h2>Our Mission: Be SEEN</h2>
+    <p class="sub">Four ways we care for our community.</p>
+    <div class="grid">
+      <div class="card"><div class="icon" style="background:var(--purple-l)">🤝</div><h3>Support</h3><p>Safe, judgment-free spaces where you can share, listen, and heal at your own pace.</p></div>
+      <div class="card"><div class="icon" style="background:var(--teal-l)">🌈</div><h3>Embrace</h3><p>Celebrating every body and every identity. You are whole exactly as you are.</p></div>
+      <div class="card"><div class="icon" style="background:var(--peach-l)">📚</div><h3>Educate</h3><p>Kind, clear information for families, schools, doctors, and the wider public.</p></div>
+      <div class="card"><div class="icon" style="background:var(--purple-l)">🌍</div><h3>Network</h3><p>Connecting people and groups so no one has to walk this path alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section id="stories">
+  <div class="wrap">
+    <h2>Community Stories</h2>
+    <p class="sub">Sample stories to show the kind of voices we hope to share. Names are fictional.</p>
+    <div class="grid">
+      <div class="card story">
+        <svg class="av" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#e3f6f4"/><circle cx="40" cy="32" r="14" fill="#8d5a3b"/><path d="M26 30 Q40 8 54 30 Q40 20 26 30Z" fill="#2b1b12"/><path d="M14 78 Q40 40 66 78Z" fill="#5cc4bd"/></svg>
+        <q>"For years I felt like a secret. Here, I finally felt like a person worth knowing."</q><b>Alex, 24</b><small>Intersex community member</small>
+      </div>
+      <div class="card story">
+        <svg class="av" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#fff1e8"/><circle cx="40" cy="32" r="14" fill="#f1c9a5"/><path d="M24 34 Q26 10 40 12 Q56 10 56 34 Q40 18 24 34Z" fill="#9b3d3d"/><path d="M14 78 Q40 40 66 78Z" fill="#b9a6e8"/></svg>
+        <q>"When we learned about our daughter, we were scared. This community taught us to love louder."</q><b>Maria, 41</b><small>Parent</small>
+      </div>
+      <div class="card story">
+        <svg class="av" viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#f1ecfb"/><circle cx="40" cy="32" r="14" fill="#ffdcc2"/><path d="M26 30 Q40 6 54 30 Q40 20 26 30Z" fill="#e8a64d"/><path d="M14 78 Q40 40 66 78Z" fill="#ffc8a8"/></svg>
+        <q>"I came as an ally to learn. I stayed because I was welcomed like family."</q><b>Jordan, 19</b><small>Student &amp; ally</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="res" id="resources">
+  <div class="wrap">
+    <h2>Resources &amp; Support</h2>
+    <p class="sub">Gentle guides for every part of the community.</p>
+    <div class="grid">
+      <div class="card"><h3>💜 For Intersex People</h3><p>Self-acceptance, finding community, and speaking up for your rights.</p><button class="btn btn-t btn-s" onclick="showRes('intersex')">Learn More</button></div>
+      <div class="card"><h3>🏡 For Parents &amp; Families</h3><p>Loving guidance for supporting your child and yourself.</p><button class="btn btn-t btn-s" onclick="showRes('parents')">Learn More</button></div>
+      <div class="card"><h3>🏫 For Schools &amp; Doctors</h3><p>Respectful, inclusive practices for classrooms and care.</p><button class="btn btn-t btn-s" onclick="showRes('schools')">Learn More</button></div>
+      <div class="card"><h3>🌟 For Allies</h3><p>Simple ways to listen, learn, and stand with us.</p><button class="btn btn-t btn-s" onclick="showRes('allies')">Learn More</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="wrap">
+    <h2>Upcoming Events</h2>
+    <p class="sub">Sample events. Join us, bring a friend, or just come and listen.</p>
+    <div class="grid">
+      <div class="card ev"><div class="date">DEC<span>13</span></div><div><h3>Community Meet-Up</h3><p>Coffee, music, and friendly faces. Meet others in a relaxed, safe space.</p><button class="btn btn-p btn-s" onclick="rsvp('Community Meet-Up')">RSVP</button></div></div>
+      <div class="card ev"><div class="date">DEC<span>20</span></div><div><h3>Online Support Group</h3><p>A gentle, moderated circle to share and listen. Cameras optional.</p><button class="btn btn-p btn-s" onclick="rsvp('Online Support Group')">RSVP</button></div></div>
+      <div class="card ev"><div class="date">JAN<span>10</span></div><div><h3>Awareness Webinar</h3><p>Learn the basics of intersex awareness and how to be a great ally.</p><button class="btn btn-p btn-s" onclick="rsvp('Awareness Webinar')">RSVP</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Frequently Asked Questions</h2>
+    <p class="sub">Simple answers to common questions.</p>
+    <div class="faq-i"><button class="faq-q">What does "intersex" mean?</button><div class="faq-a">Intersex describes people born with natural variations in body traits, such as chromosomes, hormones, or anatomy, that don't fit typical expectations of male or female bodies.</div></div>
+    <div class="faq-i"><button class="faq-q">Is being intersex rare?</button><div class="faq-a">Intersex variations are more common than many people think. Experts estimate that roughly 1 in 50 to 1 in 100 people have some variation, depending on how it is defined.</div></div>
+    <div class="faq-i"><button class="faq-q">Is intersex the same as being transgender or gay?</button><div class="faq-a">No. Intersex is about body traits. Gender identity and sexual orientation are separate. An intersex person can be any gender and have any orientation, just like anyone else.</div></div>
+    <div class="faq-i"><button class="faq-q">Is being intersex an illness that needs fixing?</button><div class="faq-a">No. Intersex is a natural variation. Many intersex advocates encourage letting a person take part in decisions about their own body, and getting kind, informed support.</div></div>
+    <div class="faq-i"><button class="faq-q">How can I support an intersex person?</button><div class="faq-a">Listen without judgment, respect their privacy and words, never ask for private body details, and speak up kindly when you hear myths. Joining InterConnect as an ally is a great start!</div></div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section id="involved">
+  <div class="wrap">
+    <h2>Get Involved</h2>
+    <p class="sub">Every bit of love helps our community grow.</p>
+    <div class="inv">
+      <div>
+        <div class="card" style="margin-bottom:18px"><h3>🙋 Volunteer</h3><p>Help host events, welcome members, or share your skills.</p></div>
+        <div class="card" style="margin-bottom:18px"><h3>💝 Donate</h3><p>Support free events, resources, and safe spaces.</p><br><button class="btn btn-t btn-s" onclick="openModal('donateModal')">Donate Now</button></div>
+        <div class="card"><h3>🌟 Become an Ally</h3><p>Learn, listen, and stand with intersex people.</p></div>
+      </div>
+      <div class="card">
+        <h3>Sign Up to Join Us</h3>
+        <form id="joinForm">
+          <label for="jn">Name</label><input id="jn" required placeholder="Your name or nickname">
+          <label for="je">Email</label><input id="je" type="email" required placeholder="you@email.com">
+          <label for="jr">I am:</label>
+          <select id="jr" required><option value="">Choose one…</option><option>Intersex</option><option>Parent</option><option>Ally</option><option>Student</option></select>
+          <label for="ji">I want to:</label>
+          <select id="ji"><option>Volunteer</option><option>Donate</option><option>Become an Ally</option><option>Just stay connected</option></select>
+          <br><button class="btn btn-p" type="submit" style="width:100%">Join InterConnect 💜</button>
+          <div class="msg" id="joinMsg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h3 style="color:#fff">InterConnect</h3>
+  <p>You are not alone. You are seen, heard, and embraced.</p>
+  <div class="safe">💜 This is a safe space. Your privacy and dignity matter here.</div>
+  <p>Contact: <a href="mailto:hello@interconnect.example">hello@interconnect.example</a></p>
+  <p style="margin:14px 0">
+    <a href="#" onclick="social('Facebook');return false">Facebook</a>
+    <a href="#" onclick="social('Instagram');return false">Instagram</a>
+    <a href="#" onclick="social('X / Twitter');return false">X</a>
+    <a href="#" onclick="social('YouTube');return false">YouTube</a>
+  </p>
+  <small>© 2026 InterConnect. Made with love for our community.</small>
+</footer>
+
+<!-- FLOAT BUTTON -->
+<button class="float" onclick="openModal('supportModal')">💬 Need Support?</button>
+<div class="toast" id="toast"></div>
+
+<!-- MODALS -->
+<div class="modal" id="loginModal"><div class="mbox"><button class="x" onclick="closeModals()">×</button>
+  <h3>Welcome back 💜</h3>
+  <form id="loginForm">
+    <label>Email</label><input id="lemail" type="email" required>
+    <label>Password</label><input id="lpass" type="password" required>
+    <br><button class="btn btn-p" style="width:100%" type="submit">Log In</button>
+    <div class="msg err" id="loginMsg"></div>
+  </form>
+  <div class="sw">New here? <a onclick="closeModals();openModal('signupModal')">Create an account</a></div>
+</div></div>
+
+<div class="modal" id="signupModal"><div class="mbox"><button class="x" onclick="closeModals()">×</button>
+  <h3>Join InterConnect 🌈</h3>
+  <form id="signupForm">
+    <label>Name or nickname</label><input id="sname" required>
+    <label>Email</label><input id="semail" type="email" required>
+    <label>I am:</label>
+    <select id="srole" required><option value="">Choose one…</option><option>Intersex</option><option>Parent</option><option>Ally</option><option>Student</option></select>
+    <label>Password (min. 6 characters)</label><input id="spass" type="password" minlength="6" required>
+    <br><button class="btn btn-p" style="width:100%" type="submit">Create Account</button>
+    <div class="msg err" id="signupMsg"></div>
+  </form>
+  <div class="sw">Already a member? <a onclick="closeModals();openModal('loginModal')">Log in</a></div>
+</div></div>
+
+<div class="modal" id="resModal"><div class="mbox"><button class="x" onclick="closeModals()">×</button><div id="resContent"></div><br><button class="btn btn-p btn-s" onclick="closeModals();openModal('signupModal')">Join to Get More</button></div></div>
+
+<div class="modal" id="donateModal"><div class="mbox"><button class="x" onclick="closeModals()">×</button>
+  <h3>Thank you for your kindness 💝</h3>
+  <p>Choose an amount (this is a demo, no real payment is taken).</p><br>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-o btn-s" onclick="donate(100)">₱100</button>
+    <button class="btn btn-o btn-s" onclick="donate(500)">₱500</button>
+    <button class="btn btn-o btn-s" onclick="donate(1000)">₱1,000</button>
+  </div>
+</div></div>
+
+<div class="modal" id="supportModal"><div class="mbox"><button class="x" onclick="closeModals()">×</button>
+  <h3>You're not alone 💜</h3>
+  <p>Take a breath. We're glad you're here. Here are some ways to get support:</p>
+  <ul>
+    <li><a href="#" onclick="closeModals();openModal('signupModal');return false">Join our online support group</a></li>
+    <li><a href="#events" onclick="closeModals()">See upcoming events</a></li>
+    <li><a href="#resources" onclick="closeModals()">Read gentle resource guides</a></li>
+  </ul>
+  <p><b>If you feel unsafe or in crisis,</b> please contact your local emergency number or a trusted crisis line right away. In the Philippines, you may call the NCMH Crisis Hotline at 1553.</p>
+  <br>
+  <label>Leave us a message (we'll reply by email)</label>
+  <form id="supForm"><input id="supEmail" type="email" placeholder="Your email" required style="margin-bottom:10px"><textarea id="supText" rows="3" placeholder="How can we support you?" required></textarea><br><br><button class="btn btn-t" type="submit" style="width:100%">Send Message</button></form>
+</div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',3200)}
+function openModal(id){closeModals();$(id).classList.add('show')}
+function closeModals(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'))}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
+
+// Mobile menu
+$('burger').onclick=()=>$('menu').classList.toggle('open');
+document.querySelectorAll('#menu a').forEach(a=>a.onclick=()=>$('menu').classList.remove('open'));
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+// Resources
+const RES={
+intersex:{t:'💜 For Intersex People',l:['You are valid, whole, and worthy exactly as you are.','Find peers who understand through our support groups.','Learn about your rights, including having a say in decisions about your own body.','Choose a doctor who listens with respect and explains things kindly.','Be gentle with yourself. Share your story only when and if you want to.']},
+parents:{t:'🏡 For Parents & Families',l:['Take a breath. Your child is loved and perfectly okay.','Use simple, loving words and be open as your child grows.','Connect with other parents who have walked this path.','Take your time. Ask doctors to explain every option clearly.','Look after your own feelings too. Support is here for you.']},
+schools:{t:'🏫 For Schools & Doctors',l:['Respect privacy. Never share a student\'s or patient\'s information without consent.','Use kind, non-stigmatizing language.','Offer inclusive restrooms, uniforms, and activities.','Include the person in decisions about their own care.','Invite us for an awareness talk or training.']},
+allies:{t:'🌟 For Allies',l:['Listen first and believe people\'s stories.','Learn the basics, then share kind, accurate information.','Never ask about someone\'s private body details.','Speak up gently when you hear jokes or myths.','Join our events and amplify intersex voices.']}};
+function showRes(k){const r=RES[k];$('resContent').innerHTML='<h3>'+r.t+'</h3><ul>'+r.l.map(i=>'<li>'+i+'</li>').join('')+'</ul>';openModal('resModal')}
+
+// Auth (demo only: saved in this browser's localStorage)
+function setUser(u){store.set('ic_current',u);renderAuth()}
+function renderAuth(){const u=store.get('ic_current',null);
+ $('authArea').innerHTML=u?'<span style="font-size:.85rem">Hi, <b>'+esc(u.name)+'</b> 💜</span> <button class="btn btn-o btn-s" onclick="logout()">Log Out</button>':'<button class="btn btn-o btn-s" onclick="openModal(\'loginModal\')">Log In</button> <button class="btn btn-p btn-s" onclick="openModal(\'signupModal\')">Sign Up</button>'}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function logout(){localStorage.removeItem('ic_current');renderAuth();toast('You have logged out. Take care! 💜')}
+$('signupForm').onsubmit=e=>{e.preventDefault();
+ const users=store.get('ic_users',[]),em=$('semail').value.trim().toLowerCase();
+ if(users.find(u=>u.email===em)){$('signupMsg').textContent='This email is already registered. Try logging in.';return}
+ const u={name:$('sname').value.trim(),email:em,role:$('srole').value,pass:btoa($('spass').value)};
+ users.push(u);store.set('ic_users',users);setUser({name:u.name,email:u.email,role:u.role});
+ e.target.reset();$('signupMsg').textContent='';closeModals();toast('Welcome to InterConnect, '+u.name+'! 💜')};
+$('loginForm').onsubmit=e=>{e.preventDefault();
+ const users=store.get('ic_users',[]),em=$('lemail').value.trim().toLowerCase();
+ const u=users.find(x=>x.email===em&&x.pass===btoa($('lpass').value));
+ if(!u){$('loginMsg').textContent='Email or password is incorrect. Please try again.';return}
+ setUser({name:u.name,email:u.email,role:u.role});e.target.reset();$('loginMsg').textContent='';closeModals();toast('Welcome back, '+u.name+'! 💜')};
+
+// Join form
+$('joinForm').onsubmit=e=>{e.preventDefault();
+ const l=store.get('ic_members',[]);l.push({name:$('jn').value,email:$('je').value,role:$('jr').value,interest:$('ji').value});store.set('ic_members',l);
+ $('joinMsg').textContent='Thank you, '+$('jn').value+'! Welcome to the family 💜';e.target.reset();toast('You\'re in! 🌈')};
+
+// Events RSVP
+function rsvp(n){const u=store.get('ic_current',null);
+ if(!u){toast('Please log in or sign up to RSVP 💜');openModal('loginModal');return}
+ const r=store.get('ic_rsvp',[]);if(r.includes(n+u.email)){toast('You already RSVP\'d to '+n+' ✅');return}
+ r.push(n+u.email);store.set('ic_rsvp',r);toast('You\'re on the list for '+n+'! 🎉')}
+
+// Donate
+function donate(a){closeModals();toast('Thank you for choosing ₱'+a+'! This is a demo, nothing was charged. 💝')}
+
+// Support form
+$('supForm').onsubmit=e=>{e.preventDefault();const m=store.get('ic_messages',[]);m.push({email:$('supEmail').value,text:$('supText').value,at:new Date().toISOString()});store.set('ic_messages',m);e.target.reset();closeModals();toast('Message sent. You\'re not alone. We\'ll be in touch 💜')};
+
+// Social
+function social(n){toast(n+' page coming soon! 🌈')}
+
+renderAuth();
+</script>
+</body>
+</html>
